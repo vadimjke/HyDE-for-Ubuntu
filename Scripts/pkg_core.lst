@@ -1,0 +1,94 @@
+# HyDE Ubuntu 25.10 core package list
+# Format: package_name|dep1 dep2         # comment
+#   - packages resolved via apt (apt-cache show)
+#   - packages resolved via install_src.sh (known source-build recipes)
+#   - hyprland stack is verify-only (install_pkg.sh checks binaries, does not install)
+#
+# Hyprland itself is NOT in this list — the user's existing install is
+# trusted. install_pkg.sh runs a separate verify pass for the hypr* tooling
+# and errors out if core Hyprland binaries are missing.
+
+# --------------------------------------------------- // System
+uwsm                                                   # A standalone Wayland session manager
+pipewire                                               # audio/video server
+pipewire-alsa                                          # pipewire alsa client
+pipewire-audio                                         # pipewire audio client
+pipewire-jack                                          # pipewire jack client
+pipewire-pulse                                         # pipewire pulseaudio client
+gstreamer1.0-pipewire                                  # pipewire gstreamer client
+wireplumber                                            # pipewire session manager
+pavucontrol                                            # pulseaudio volume control
+pamixer                                                # pulseaudio cli mixer
+network-manager                                        # network manager (Arch: networkmanager)
+network-manager-applet                                 # network manager system tray utility
+bluez                                                  # bluetooth protocol stack (bluez-utils bundled)
+blueman                                                # bluetooth manager gui
+brightnessctl                                          # screen brightness control
+playerctl                                              # media controls
+udiskie                                                # manage removable media
+
+# --------------------------------------------------- // Display Manager
+sddm                                                   # display manager for KDE plasma
+qml-module-qtquick-controls                            # for sddm theme ui elements (Arch: qt5-quickcontrols)
+qml-module-qtquick-controls2                           # for sddm theme ui elements (Arch: qt5-quickcontrols2)
+qml-module-qtgraphicaleffects                          # for sddm theme effects (Arch: qt5-graphicaleffects)
+
+# --------------------------------------------------- // Window Manager (Hyprland stack, via the hyprland PPA)
+# NOTE: the hyprland package itself is verified, not installed.
+# These companions are apt-installable on 25.10 via the same PPA.
+dunst                                                  # notification daemon
+rofi                                                   # application launcher (rofi-wayland is merged into rofi)
+waybar                                                 # system bar
+hyprlock                                               # lock screen
+wlogout                                                # logout menu
+grim                                                   # screenshot tool
+hyprpicker                                             # color picker
+slurp                                                  # region select for screenshot/screenshare
+cliphist                                               # clipboard manager
+hyprsunset                                             # blue light filter
+hypridle                                               # idle daemon
+hyprpolkitagent                                        # authentication agent
+xdg-desktop-portal-hyprland                            # xdg desktop portal for hyprland
+
+# --------------------------------------------------- // Source-build
+# Handled by install_src.sh — no apt package exists.
+awww                                                   # HyDE wallpaper daemon (fork of swww)
+satty                                                  # Modern Screenshot Annotation
+wl-clip-persist                                        # Keep Wayland clipboard even after programs close
+
+# --------------------------------------------------- // Dependencies
+xdg-desktop-portal-gtk                                 # file picker and dbus integration
+xdg-user-dirs                                          # Manage user directories like ~/Desktop and ~/Music
+parallel                                               # for parallel processing
+jq                                                     # for json processing
+imagemagick                                            # for image processing
+qt5-image-formats-plugins                              # for dolphin image thumbnails (Arch: qt5-imageformats)
+qt6-image-formats-plugins                              # qt6 image format plugins
+ffmpegthumbs                                           # for dolphin video thumbnails
+kde-cli-tools                                          # for dolphin file type defaults
+libnotify-bin                                          # for notifications (Arch: libnotify)
+fonts-noto-color-emoji                                 # emoji font (Arch: noto-fonts-emoji)
+
+# --------------------------------------------------- // Theming
+nwg-look                                               # gtk configuration tool
+qt5ct                                                  # qt5 configuration tool
+qt6ct                                                  # qt6 configuration tool
+qt6-style-kvantum                                      # svg based qt6 theme engine (Arch: kvantum)
+qtwayland5                                             # wayland support in qt5 (Arch: qt5-wayland)
+qt6-wayland                                            # wayland support in qt6
+
+# --------------------------------------------------- // Applications
+firefox                                                # browser
+kitty                                                  # terminal
+dolphin                                                # kde file manager
+ark                                                    # kde file archiver
+unzip                                                  # extracting zip files
+vim                                                    # terminal text editor
+code                                                   # VS Code (source-build via snap in install_src.sh)
+nwg-displays                                           # monitor management utility
+fzf                                                    # Command-line fuzzy finder
+
+# --------------------------------------------------- // Shell
+starship|zsh                                           # customizable shell prompt written in Rust
+starship|fish                                          # customizable shell prompt
+fastfetch                                              # system information fetch tool

@@ -1,0 +1,34 @@
+# HyDE Ubuntu 25.10 extra (optional) package list
+# Format matches pkg_core.lst.
+
+# --------------------------------------------------- // System
+wttrbar                                                # weather bar (source-build)
+python3-requests|wttrbar                               # wttrbar dependency (Arch: python-requests)
+ddcui                                                  # GUI to control brightness for external monitors
+
+# --------------------------------------------------- // Misc
+xdg-desktop-portal-gtk                                 # xdg desktop portal using gtk
+wf-recorder                                            # Screen recorder for wlroots compositors
+
+# --------------------------------------------------- // Gaming
+steam                                                  # gaming platform
+gamemode                                               # daemon and library for game optimizations
+mangohud                                               # system performance overlay
+
+# --------------------------------------------------- // Music
+cava                                                   # audio visualizer
+spotify                                                # proprietary music streaming (source-build via snap)
+spicetify-cli                                          # cli to customize spotify client (source-build)
+
+# --------------------------------------------------- // Shell
+# --------------------------------------------------- // zsh
+bat|zsh                                                # enhanced version of cat
+eza|zsh                                                # file lister for zsh
+duf|zsh                                                # prettier version of df for zsh
+# --------------------------------------------------- // fish
+bat|fish                                               # enhanced version of cat
+eza|fish                                               # file lister
+duf|fish                                               # prettier version of df
+
+# --------------------------------------------------- // OSD
+swayosd                                                # GTK based OSD for keyboard shortcuts
